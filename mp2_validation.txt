@@ -1,0 +1,128 @@
+$ python mp2_rag.py ingest
+→ Loading corpus…
+  5 documents loaded
+→ Chunking…
+  01_red_headed_league.txt: 12 chunks
+  02_speckled_band.txt: 13 chunks
+  03_blue_carbuncle.txt: 13 chunks
+  04_engineers_thumb.txt: 16 chunks
+  05_scandal_in_bohemia.txt: 18 chunks
+→ Total chunks: 72
+→ Setting up Qdrant collection…
+→ Ingesting…
+  72 points stored in 'mp2_sherlock' at /voc/work/learner/qdrant_data
+
+✓ Done. Try: python mp2_rag.py ask
+
+? who took the train from where and why?
+
+Hatherley took the last train from Reading to Eyford that night. He was driven to a house after arriving, but the specific reason for his journey is not mentioned in the excerpts provided (The Adventure of the Engineer's Thumb — Arrival at the House). 
+
+Additionally, Helen Stoner arrived at 221B Baker Street after taking the first train from Leatherhead in Surrey, driven by fear (The Adventure of the Speckled Band — Opening). 
+
+So, Hatherley took the train for an unspecified reason, and Helen Stoner took the train due to her fear.
+
+  Sources:
+    - The Adventure of the Engineer's Thumb — Arrival at the House
+    - A Scandal in Bohemia — Irene Adler Wins
+    - The Adventure of the Speckled Band — Opening
+  Latency: 5224ms
+
+? who killed Julia and how?
+
+The excerpts do not provide a definitive answer to who killed Julia or how she was killed. They describe her mysterious death, the circumstances surrounding it, and the lack of evidence found by the coroner, but they do not reveal the identity of her killer or the method used. Therefore, I cannot provide an answer based on the provided excerpts. (The Adventure of the Speckled Band — The Death of Julia Stoner)
+
+  Sources:
+    - The Adventure of the Speckled Band — The Death of Julia Stoner
+    - The Adventure of the Speckled Band — Helen's Predicament
+  Latency: 2318ms
+
+? 
+
+
+$ python mp2_rag.py validate
+
+  Validating 4 questions from predefined_questions.jsonl…
+
+  ✓ q1_red_headed_league_assistant
+      Q: Who was the assistant working at Jabez Wilson's pawnshop, and what was his real identity?
+      Cited: 01_red_headed_league.txt
+      Expected: 01_red_headed_league.txt
+      Facts matched: 2/5
+      Latency: 2592ms
+
+  ✓ q2_speckled_band_murder_weapon
+      Q: What killed Julia Stoner at Stoke Moran, and how was the method discovered?
+      Cited: 02_speckled_band.txt
+      Expected: 02_speckled_band.txt
+      Facts matched: 2/6
+      Latency: 2753ms
+
+  ✓ q3_engineers_thumb_press_secret
+      Q: What was Colonel Lysander Stark's hydraulic press really used for, and what was his real identity?
+      Cited: 04_engineers_thumb.txt
+      Expected: 04_engineers_thumb.txt
+      Facts matched: 2/6
+      Latency: 2092ms
+
+  ✓ q4_scandal_masked_visitor
+      Q: Who was the masked visitor who called on Holmes about Irene Adler, and why did he need the photograph back?
+      Cited: 05_scandal_in_bohemia.txt
+      Expected: 05_scandal_in_bohemia.txt
+      Facts matched: 3/6
+      Latency: 2015ms
+
+  Source-match: 4/4
+
+  Validating 6 questions from learner_questions.jsonl…
+
+  ✓ q5_blue_carbuncle_thief
+      Q: Who actually stole the Countess of Morcar's blue carbuncle, and who helped him?
+      Cited: 03_blue_carbuncle.txt
+      Expected: 03_blue_carbuncle.txt
+      Facts matched: 2/4
+      Latency: 2257ms
+
+  ✓ q6_scandal_adler_husband
+      Q: Whom did Irene Adler marry, and what was his profession?
+      Cited: 05_scandal_in_bohemia.txt
+      Expected: 05_scandal_in_bohemia.txt
+      Facts matched: 0/3
+      Latency: 1920ms
+
+  ✓ q7_engineers_thumb_offer
+      Q: What fee did Colonel Lysander Stark offer Victor Hatherley, and what conditions came with it?
+      Cited: 04_engineers_thumb.txt
+      Expected: 04_engineers_thumb.txt
+      Facts matched: 4/4
+      Latency: 2056ms
+
+  ✓ q8_red_headed_league_dissolved
+      Q: On what date was the Red-Headed League dissolved, and how did Jabez Wilson find out?
+      Cited: 01_red_headed_league.txt
+      Expected: 01_red_headed_league.txt
+      Facts matched: 3/3
+      Latency: 2257ms
+
+  ✓ q9_scandal_photograph_trick
+      Q: How did Holmes trick Irene Adler into revealing where she hid the photograph, and why did he still fail to recover it?
+      Cited: 05_scandal_in_bohemia.txt
+      Expected: 05_scandal_in_bohemia.txt
+      Facts matched: 4/6
+      Latency: 3005ms
+
+  ✓ q10_blue_carbuncle_goose_trail
+      Q: How did the stolen blue carbuncle end up in Henry Baker's Christmas goose?
+      Cited: 03_blue_carbuncle.txt
+      Expected: 03_blue_carbuncle.txt
+      Facts matched: 0/5
+      Latency: 1538ms
+
+  Source-match: 6/6
+
+
+$ python mp2_rag.py compare
+Precision@3 (10 MP2 questions):
+  Dense only:  10/10 (100%)
+  Hybrid:      10/10 (100%)
+  Delta:       +0
